@@ -1,0 +1,1 @@
+import{b as o,v as t,r as c}from"./icons-DsL-4Fbn.js";async function r(){o();try{await t()&&await c()}catch(e){const i=document.querySelector("#mensagem-inicial"),a=document.querySelector("#link-login");i&&(i.textContent=(e==null?void 0:e.message)||"Não foi possível carregar o acesso automaticamente."),a==null||a.classList.remove("hidden")}}r();

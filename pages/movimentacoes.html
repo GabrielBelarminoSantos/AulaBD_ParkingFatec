@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movimentações | Estacionamento</title>
+    <script type="module" crossorigin src="../assets/movimentacoes-Buw3fL1P.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/icons-DsL-4Fbn.js">
+    <link rel="modulepreload" crossorigin href="../assets/alerts-COucimGB.js">
+    <link rel="modulepreload" crossorigin href="../assets/layout-DjdyTK7w.js">
+    <link rel="modulepreload" crossorigin href="../assets/formatters-BPNYDJ08.js">
+    <link rel="stylesheet" crossorigin href="../assets/icons-qpqjQwXQ.css">
+  </head>
+  <body>
+    <div id="app-shell">
+      <main class="p-6 lg:ml-64">
+        <section class="mb-6">
+          <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Movimentações</h1>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Registre entradas e saídas de veículos.</p>
+        </section>
+
+        <div class="grid gap-6 xl:grid-cols-2">
+          <section class="surface-card">
+            <h2 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">Entrada de veículo</h2>
+            <form id="form-entrada" class="space-y-4">
+              <div>
+                <label for="placa-entrada" class="label-field">Placa</label>
+                <input id="placa-entrada" name="placa" class="input-field mt-1 uppercase" maxlength="8" required />
+              </div>
+              <button type="submit" class="btn-primary">
+                <span data-heroicon="arrow-down-circle"></span>
+                Registrar entrada
+              </button>
+            </form>
+          </section>
+
+          <section class="surface-card">
+            <h2 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">Saída de veículo</h2>
+            <form id="form-saida" class="space-y-4">
+              <div>
+                <label for="placa-saida" class="label-field">Placa</label>
+                <input id="placa-saida" name="placa" class="input-field mt-1 uppercase" maxlength="8" required />
+              </div>
+              <div>
+                <label for="valor-cobrado" class="label-field">Valor cobrado</label>
+                <input id="valor-cobrado" name="valor" type="number" min="0" step="0.01" class="input-field mt-1" required />
+              </div>
+              <button type="submit" class="btn-danger">
+                <span data-heroicon="arrow-up-circle"></span>
+                Registrar saída
+              </button>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

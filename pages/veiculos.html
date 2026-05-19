@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veículos | Estacionamento</title>
+    <script type="module" crossorigin src="../assets/veiculos-DfR8C9wl.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/icons-DsL-4Fbn.js">
+    <link rel="modulepreload" crossorigin href="../assets/alerts-COucimGB.js">
+    <link rel="modulepreload" crossorigin href="../assets/layout-DjdyTK7w.js">
+    <link rel="modulepreload" crossorigin href="../assets/formatters-BPNYDJ08.js">
+    <link rel="stylesheet" crossorigin href="../assets/icons-qpqjQwXQ.css">
+  </head>
+  <body>
+    <div id="app-shell">
+      <main class="p-6 lg:ml-64">
+        <section class="mb-6">
+          <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Veículos</h1>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Cadastre os veículos vinculados ao estacionamento.</p>
+        </section>
+
+        <section class="surface-card max-w-3xl">
+          <h2 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">Novo veículo</h2>
+          <form id="form-veiculo" class="grid gap-4 md:grid-cols-2">
+            <div>
+              <label for="placa" class="label-field">Placa</label>
+              <input id="placa" name="placa" class="input-field mt-1 uppercase" maxlength="8" required />
+            </div>
+
+            <div>
+              <label for="cor" class="label-field">Cor</label>
+              <input id="cor" name="cor" class="input-field mt-1" required />
+            </div>
+
+            <div>
+              <label for="marca-id" class="label-field">Marca</label>
+              <select id="marca-id" name="marca_id" class="input-field mt-1" required>
+                <option value="">Selecione</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="modelo-id" class="label-field">Modelo</label>
+              <select id="modelo-id" name="modelo_id" class="input-field mt-1" required>
+                <option value="">Selecione</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="tipo-cliente" class="label-field">Tipo de cliente</label>
+              <select id="tipo-cliente" name="tipo_cliente" class="input-field mt-1" required>
+                <option value="">Selecione</option>
+                <option value="mensalista">Mensalista</option>
+                <option value="avulso">Avulso</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cliente-id" class="label-field">Cliente</label>
+              <select id="cliente-id" name="cliente_id" class="input-field mt-1">
+                <option value="">Sem cliente vinculado</option>
+              </select>
+            </div>
+
+            <div class="flex gap-2 md:col-span-2">
+              <button type="submit" class="btn-primary">
+                <span data-heroicon="truck"></span>
+                Cadastrar veículo
+              </button>
+              <button type="reset" class="btn-secondary">
+                <span data-heroicon="x-mark"></span>
+                Limpar
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

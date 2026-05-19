@@ -1,0 +1,10 @@
+import{s as b,v as g,g as h,b as y}from"./icons-DsL-4Fbn.js";import{e as i}from"./alerts-COucimGB.js";import{m as w}from"./layout-DjdyTK7w.js";import{f as _}from"./formatters-BPNYDJ08.js";const p=document.querySelector("#tabela-patio"),$=document.querySelector("#info-paginacao"),c=document.querySelector("#btn-anterior"),s=document.querySelector("#btn-proxima"),m=document.querySelector("#btn-atualizar"),u=10;let e=1,l=1;function E(t){if(!t.length){p.innerHTML='<tr><td class="table-cell text-center text-slate-500" colspan="6">Não há veículos no pátio.</td></tr>';return}p.innerHTML=t.map(o=>{var r,n,f;const a=o.veiculos;return`
+      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+        <td class="table-cell font-semibold">${(a==null?void 0:a.placa)||"-"}</td>
+        <td class="table-cell">${((r=a==null?void 0:a.marcas)==null?void 0:r.nome)||"-"}</td>
+        <td class="table-cell">${((n=a==null?void 0:a.modelos)==null?void 0:n.nome)||"-"}</td>
+        <td class="table-cell">${((f=a==null?void 0:a.clientes)==null?void 0:f.nome)||"Avulso"}</td>
+        <td class="table-cell">${(a==null?void 0:a.tipo_cliente)||"-"}</td>
+        <td class="table-cell">${_(o.data_hora_entrada)}</td>
+      </tr>
+    `}).join("")}async function d(){const t=(e-1)*u,o=t+u-1,{data:a,error:r,count:n}=await b.from("movimentacoes").select("id, data_hora_entrada, veiculos(placa, tipo_cliente, marcas(nome), modelos(nome), clientes(nome))",{count:"exact"}).eq("status","aberta").order("data_hora_entrada",{ascending:!0}).range(t,o);if(r)throw r;l=Math.max(1,Math.ceil((n||0)/u)),E(a||[]),$.textContent=`Página ${e} de ${l}`,c.disabled=e<=1,s.disabled=e>=l}c==null||c.addEventListener("click",async()=>{if(!(e<=1)){e-=1;try{await d()}catch(t){i("Erro ao carregar pátio",t)}}});s==null||s.addEventListener("click",async()=>{if(!(e>=l)){e+=1;try{await d()}catch(t){i("Erro ao carregar pátio",t)}}});m==null||m.addEventListener("click",async()=>{try{await d()}catch(t){i("Erro ao atualizar pátio",t)}});async function q(){try{await g();const t=await h();w(t),await d(),y()}catch(t){i("Erro ao carregar pátio",t)}}q();
