@@ -5,6 +5,7 @@ import { aviso, erro, sucesso } from '../lib/alerts.js';
 import { montarLayout } from '../ui/layout.js';
 import { renderHeroicons } from '../ui/icons.js';
 import { normalizarPlaca } from '../utils/formatters.js';
+import { appPath } from '../utils/paths.js';
 
 const form = document.querySelector('#form-veiculo');
 const selectMarca = document.querySelector('#marca-id');
@@ -129,7 +130,7 @@ async function iniciar() {
     montarLayout(perfil);
 
     if (perfil.tipo_usuario !== 'proprietario') {
-      window.location.href = '/cliente/dashboard-cliente.html';
+      window.location.href = appPath('cliente/dashboard-cliente.html');
       return;
     }
 

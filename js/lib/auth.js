@@ -1,4 +1,5 @@
 import { supabase } from './supabase.js';
+import { appPath } from '../utils/paths.js';
 
 export async function login(email, senha) {
   const { data, error } = await supabase.auth.signInWithPassword({ email, password: senha });
@@ -9,7 +10,7 @@ export async function login(email, senha) {
 export async function logout() {
   const { error } = await supabase.auth.signOut();
   if (error) throw error;
-  window.location.href = '/login.html';
+  window.location.href = appPath('login.html');
 }
 
 export async function getUsuarioAtual() {
@@ -39,7 +40,7 @@ export async function getPerfilAtual() {
 export async function verificarAutenticacao() {
   const usuario = await getUsuarioAtual();
   if (!usuario) {
-    window.location.href = '/login.html';
+    window.location.href = appPath('login.html');
     return null;
   }
   return usuario;
@@ -48,11 +49,11 @@ export async function verificarAutenticacao() {
 export async function redirecionarPorPerfil() {
   const perfil = await getPerfilAtual();
   if (!perfil) {
-    window.location.href = '/login.html';
+    window.location.href = appPath('login.html');
     return;
   }
 
   window.location.href = perfil.tipo_usuario === 'cliente'
-    ? '/cliente/dashboard-cliente.html'
-    : '/pages/dashboard.html';
+    ? appPath('cliente/dashboard-cliente.html')
+    : appPath('pages/dashboard.html');
 }
