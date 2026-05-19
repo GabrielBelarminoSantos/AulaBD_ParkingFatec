@@ -1,0 +1,1 @@
+import{c as o,v as c,r as t}from"./icons-vjxyqLtf.js";async function r(){o();try{await c()&&await t()}catch(e){const i=document.querySelector("#mensagem-inicial"),a=document.querySelector("#link-login");i&&(i.textContent=(e==null?void 0:e.message)||"Não foi possível carregar o acesso automaticamente."),a==null||a.classList.remove("hidden")}}r();
