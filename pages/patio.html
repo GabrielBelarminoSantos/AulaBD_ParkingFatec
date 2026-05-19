@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pátio | Estacionamento</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/pages/patio.js"></script>
+  </head>
+  <body>
+    <div id="app-shell">
+      <main class="p-6 lg:ml-64">
+        <section class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Pátio</h1>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Veículos com movimentação aberta.</p>
+          </div>
+          <button id="btn-atualizar" class="btn-secondary">
+            <span data-heroicon="arrow-path"></span>
+            Atualizar
+          </button>
+        </section>
+
+        <section class="surface-card">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[860px] border-collapse">
+              <thead class="table-header">
+                <tr>
+                  <th class="px-4 py-3">Placa</th>
+                  <th class="px-4 py-3">Marca</th>
+                  <th class="px-4 py-3">Modelo</th>
+                  <th class="px-4 py-3">Cliente</th>
+                  <th class="px-4 py-3">Tipo</th>
+                  <th class="px-4 py-3">Entrada</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-patio"></tbody>
+            </table>
+          </div>
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p id="info-paginacao" class="text-sm text-slate-600 dark:text-slate-300"></p>
+            <div class="flex gap-2">
+              <button id="btn-anterior" class="btn-secondary">
+                <span data-heroicon="chevron-left"></span>
+                Anterior
+              </button>
+              <button id="btn-proxima" class="btn-secondary">
+                Próxima
+                <span data-heroicon="chevron-right"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

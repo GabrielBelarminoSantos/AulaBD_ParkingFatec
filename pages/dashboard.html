@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Estacionamento</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/pages/dashboard.js"></script>
+  </head>
+  <body>
+    <div id="app-shell">
+      <main class="p-6 lg:ml-64">
+        <section class="mb-6">
+          <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Dashboard</h1>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Resumo operacional do estacionamento.</p>
+        </section>
+
+        <section id="cards-dashboard" class="grid gap-4 md:grid-cols-2 xl:grid-cols-4"></section>
+
+        <section class="surface-card mt-6">
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Movimentações recentes</h2>
+            <a href="/pages/historico.html" class="btn-secondary">
+              <span data-heroicon="clock"></span>
+              Histórico
+            </a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[720px] border-collapse">
+              <thead class="table-header">
+                <tr>
+                  <th class="px-4 py-3">Placa</th>
+                  <th class="px-4 py-3">Veículo</th>
+                  <th class="px-4 py-3">Cliente</th>
+                  <th class="px-4 py-3">Entrada</th>
+                  <th class="px-4 py-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-recentes"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
